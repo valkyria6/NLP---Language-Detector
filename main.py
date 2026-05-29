@@ -15,9 +15,6 @@ print("Analyzing data...")
 r = pd.read_csv('Language Detection.csv')
 r['cleaned']=r['Text'].apply(cleaning)
 
-X = r["Text"]
-y = r["Language"]
-
 whole_info, part_info, analyze, answer = train_test_split(r['cleaned'], r['Language'], test_size=0.3, random_state=40)
 
 c = CountVectorizer() 
